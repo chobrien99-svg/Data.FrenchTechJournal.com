@@ -3,8 +3,8 @@ import { DataProject } from '@/types/project';
 export const dataProjects: DataProject[] = [
   {
     id: '1',
-    title: 'CES 2025 Coverage',
-    description: 'Comprehensive coverage and analysis of French tech presence at CES 2025, featuring startups, innovations, and key trends from the world\'s largest tech event.',
+    title: 'CES 2026 Coverage',
+    description: 'Comprehensive coverage and analysis of French tech presence at CES 2026, featuring startups, innovations, and key trends from the world\'s largest tech event.',
     category: 'research',
     tags: ['CES', 'innovation', 'startups', 'events'],
     projectUrl: 'https://ces.frenchtechjournal.com/',
