@@ -23,17 +23,36 @@ export default function FilterBar({
 }: FilterBarProps) {
   return (
     <div className="mb-8 space-y-4">
-      <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+      <div className="flex flex-col md:flex-row gap-4 items-start justify-between">
         <div className="flex flex-wrap gap-2 w-full md:w-auto">
           {categories.map(category => (
             <button
               key={category.value}
               onClick={() => onCategoryChange(category.value)}
-              className={`px-4 py-2 rounded-lg font-medium transition-all ${
+              className="px-4 py-2 rounded-lg text-sm font-medium transition-all"
+              style={
                 selectedCategory === category.value
-                  ? 'bg-blue-600 text-white shadow-lg scale-105'
-                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-              }`}
+                  ? {
+                      background: 'rgba(59,130,246,0.15)',
+                      border: '1px solid rgba(59,130,246,0.4)',
+                      color: '#93c5fd',
+                    }
+                  : {
+                      background: 'var(--bg-card)',
+                      border: '1px solid var(--border-subtle)',
+                      color: 'var(--text-secondary)',
+                    }
+              }
+              onMouseEnter={(e) => {
+                if (selectedCategory !== category.value) {
+                  e.currentTarget.style.background = 'var(--bg-card-hover)';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (selectedCategory !== category.value) {
+                  e.currentTarget.style.background = 'var(--bg-card)';
+                }
+              }}
             >
               <span className="mr-2">{category.icon}</span>
               {category.label}
@@ -47,10 +66,24 @@ export default function FilterBar({
             placeholder="Search projects..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full px-4 py-2 pl-10 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full px-4 py-2 pl-10 rounded-lg text-sm focus:outline-none transition-all"
+            style={{
+              background: 'var(--bg-card)',
+              border: '1px solid var(--border-subtle)',
+              color: 'var(--text-primary)',
+            }}
+            onFocus={(e) => {
+              e.currentTarget.style.borderColor = 'rgba(59,130,246,0.5)';
+              e.currentTarget.style.boxShadow = '0 0 0 3px rgba(59,130,246,0.1)';
+            }}
+            onBlur={(e) => {
+              e.currentTarget.style.borderColor = 'var(--border-subtle)';
+              e.currentTarget.style.boxShadow = 'none';
+            }}
           />
           <svg
-            className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400"
+            className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4"
+            style={{ color: 'var(--text-muted)' }}
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

@@ -5,16 +5,16 @@ interface ProjectCardProps {
 }
 
 const statusColors = {
-  active: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  'in-progress': 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
-  archived: 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-200',
+  active: { background: 'rgba(16,185,129,0.15)', color: '#6ee7b7', border: '1px solid rgba(16,185,129,0.3)' },
+  'in-progress': { background: 'rgba(245,158,11,0.15)', color: '#fcd34d', border: '1px solid rgba(245,158,11,0.3)' },
+  archived: { background: 'rgba(148,163,184,0.15)', color: '#cbd5e1', border: '1px solid rgba(148,163,184,0.3)' },
 };
 
 const categoryColors = {
-  analytics: 'bg-blue-500',
-  visualization: 'bg-purple-500',
-  research: 'bg-pink-500',
-  tools: 'bg-green-500',
+  analytics: '#3b82f6',
+  visualization: '#8b5cf6',
+  research: '#ec4899',
+  tools: '#10b981',
 };
 
 export default function ProjectCard({ project }: ProjectCardProps) {
@@ -25,8 +25,26 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   });
 
   return (
-    <div className="group bg-white dark:bg-slate-800 rounded-xl shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden border border-slate-200 dark:border-slate-700 hover:scale-105">
-      <div className="relative h-48 bg-gradient-to-br from-slate-200 to-slate-300 dark:from-slate-700 dark:to-slate-600 overflow-hidden">
+    <div
+      className="group rounded-2xl overflow-hidden transition-all duration-300"
+      style={{
+        background: 'var(--bg-card)',
+        border: '1px solid var(--border-subtle)',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.background = 'var(--bg-card-hover)';
+        e.currentTarget.style.borderColor = 'var(--border-hover)';
+        e.currentTarget.style.transform = 'translateY(-2px)';
+        e.currentTarget.style.boxShadow = '0 10px 40px -10px rgba(0,0,0,0.4)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.background = 'var(--bg-card)';
+        e.currentTarget.style.borderColor = 'var(--border-subtle)';
+        e.currentTarget.style.transform = 'translateY(0)';
+        e.currentTarget.style.boxShadow = 'none';
+      }}
+    >
+      <div className="relative h-48 overflow-hidden" style={{ background: 'linear-gradient(135deg, #1e293b 0%, #334155 100%)' }}>
         {project.imageUrl ? (
           <img
             src={project.imageUrl}
@@ -36,7 +54,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <svg
-              className="w-20 h-20 text-slate-400 dark:text-slate-500"
+              className="w-20 h-20"
+              style={{ color: 'var(--text-muted)' }}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -51,20 +70,22 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
         )}
         <div
-          className={`absolute top-3 left-3 w-2 h-2 rounded-full ${
-            categoryColors[project.category as keyof typeof categoryColors]
-          }`}
+          className="absolute top-3 left-3 w-2 h-2 rounded-full"
+          style={{ background: categoryColors[project.category as keyof typeof categoryColors] }}
         ></div>
-        <div className={`absolute top-3 right-3 px-2 py-1 rounded-full text-xs font-medium ${statusColors[project.status]}`}>
+        <div
+          className="absolute top-3 right-3 px-2 py-1 rounded-full text-xs font-medium"
+          style={statusColors[project.status]}
+        >
           {project.status}
         </div>
       </div>
 
-      <div className="p-6">
-        <h3 className="text-xl font-bold mb-2 text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+      <div className="p-5">
+        <h3 className="text-lg font-semibold mb-2 transition-colors" style={{ color: 'var(--text-primary)' }}>
           {project.title}
         </h3>
-        <p className="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3">
+        <p className="text-sm mb-4 line-clamp-2" style={{ color: 'var(--text-secondary)', lineHeight: '1.55' }}>
           {project.description}
         </p>
 
@@ -72,53 +93,48 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.tags.slice(0, 3).map(tag => (
             <span
               key={tag}
-              className="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded text-xs"
+              className="px-2 py-1 rounded text-xs font-medium"
+              style={{
+                background: 'rgba(59,130,246,0.1)',
+                border: '1px solid rgba(59,130,246,0.2)',
+                color: '#93c5fd',
+              }}
             >
               #{tag}
             </span>
           ))}
           {project.tags.length > 3 && (
-            <span className="px-2 py-1 text-slate-500 dark:text-slate-400 text-xs">
+            <span className="px-2 py-1 text-xs" style={{ color: 'var(--text-muted)' }}>
               +{project.tags.length - 3} more
             </span>
           )}
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4">
+        <div className="flex items-center justify-between text-xs mb-4" style={{ color: 'var(--text-muted)' }}>
           <span>Updated {formattedDate}</span>
         </div>
 
-        <div className="flex gap-2">
-          {project.projectUrl && (
-            <a
-              href={project.projectUrl}
-              className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-center text-sm font-medium"
-            >
-              View Project
-            </a>
-          )}
-          {project.dataUrl && (
-            <a
-              href={project.dataUrl}
-              className="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors text-center text-sm font-medium"
-              title="Download Data"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
-            </a>
-          )}
-        </div>
+        {project.projectUrl && (
+          <a
+            href={project.projectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full px-4 py-2 rounded-lg text-center text-sm font-medium transition-all"
+            style={{
+              background: 'rgba(59,130,246,0.15)',
+              border: '1px solid rgba(59,130,246,0.3)',
+              color: '#93c5fd',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = 'rgba(59,130,246,0.25)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = 'rgba(59,130,246,0.15)';
+            }}
+          >
+            View Project →
+          </a>
+        )}
       </div>
     </div>
   );

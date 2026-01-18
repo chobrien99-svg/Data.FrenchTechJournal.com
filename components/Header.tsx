@@ -1,10 +1,10 @@
 export default function Header() {
   return (
-    <header className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4 max-w-7xl">
+    <header className="sticky top-0 z-50 backdrop-blur-xl" style={{ background: 'rgba(10,15,26,0.85)', borderBottom: '1px solid var(--border-subtle)' }}>
+      <div className="container mx-auto px-4 py-5 max-w-7xl">
         <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg" style={{ background: 'linear-gradient(135deg, var(--accent-blue), var(--accent-violet))' }}>
               <svg
                 className="w-6 h-6 text-white"
                 fill="none"
@@ -20,30 +20,23 @@ export default function Header() {
               </svg>
             </div>
             <div>
-              <h1 className="text-lg font-bold text-slate-900 dark:text-white">
+              <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent-blue)' }}>
+                Data Projects
+              </div>
+              <h1 className="text-xl font-bold bg-gradient-to-r from-white to-indigo-200 bg-clip-text text-transparent">
                 French Tech Journal
               </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Data Projects Hub</p>
             </div>
           </div>
-          <nav className="hidden md:flex items-center space-x-6">
+          <nav className="hidden md:flex items-center gap-6">
             <a
               href="https://frenchtechjournal.com"
-              className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              className="text-sm transition-colors"
+              style={{ color: 'var(--text-secondary)' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'var(--accent-blue)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
             >
               Main Site
-            </a>
-            <a
-              href="#about"
-              className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              About
-            </a>
-            <a
-              href="#contact"
-              className="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              Contact
             </a>
           </nav>
         </div>
