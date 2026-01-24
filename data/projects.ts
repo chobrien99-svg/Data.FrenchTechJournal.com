@@ -22,5 +22,16 @@ export const dataProjects: DataProject[] = [
     projectUrl: 'https://funding2025.frenchtechjournal.com/',
     lastUpdated: '2026-01-18',
     status: 'active'
+  },
+  {
+    id: '3',
+    title: 'French Tech & AI Leaders at Davos 2026',
+    description: 'Interactive visualization of France\'s largest tech delegation to the World Economic Forum, mapping 23 companies and government leaders across AI, quantum computing, space technology, cleantech, and more.',
+    category: 'visualization',
+    tags: ['Davos', 'AI', 'WEF', 'visualization', 'leadership'],
+    imageUrl: 'https://image.thum.io/get/width/800/crop/400/https://france-ai-davos.frenchtechjournal.com/',
+    projectUrl: 'https://france-ai-davos.frenchtechjournal.com/',
+    lastUpdated: '2026-01-24',
+    status: 'active'
   }
 ];
